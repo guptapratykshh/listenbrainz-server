@@ -1,7 +1,6 @@
 import * as React from "react";
 import { Outlet } from "react-router";
 import type { RouteObject } from "react-router";
-import RouteLoader from "../../utils/Loader";
 
 const getPlayingNowRoutes = (): RouteObject[] => {
   const routes = [
@@ -12,13 +11,8 @@ const getPlayingNowRoutes = (): RouteObject[] => {
         {
           path: "listening-now/",
           lazy: {
-            Component: async () => {
-              return (await import("../../metadata-viewer/MetadataViewerPage"))
-                .PlayingNowPageWrapper;
-            },
-            loader: async () => {
-              return RouteLoader;
-            },
+            Component: async () =>
+              (await import("../../metadata-viewer/MetadataViewerPage")).default,
           },
         },
       ],
